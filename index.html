@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍길동 — Frontend Developer</title>
+
+    <!-- Open Graph 메타 태그 -->
+    <meta property="og:title" content="홍길동 — Frontend Developer">
+    <meta property="og:description" content="사용자 경험을 중시하는 프론트엔드 개발자 홍길동의 웹 이력서입니다.">
+    <meta property="og:type" content="website">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (아이콘) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts — Inter + Syne -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- 커스텀 CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        /* TailwindCSS 커스텀 설정 */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#4ade80',
+                            light:   '#86efac',
+                            dark:    '#22c55e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0d0d0d] text-zinc-100 font-sans">
+
+    <!-- 스크롤 진행 표시바 -->
+    <div id="progress-bar"></div>
+
+    <!-- ========================
+         네비게이션
+         ======================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- 로고 -->
+            <a href="#hero" class="text-xl font-bold gradient-text">HGD.</a>
+
+            <!-- 데스크탑 메뉴 -->
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+                <li><a href="#about"      class="hover:text-brand transition-colors">About</a></li>
+                <li><a href="#skills"     class="hover:text-brand transition-colors">Skills</a></li>
+                <li><a href="#projects"   class="hover:text-brand transition-colors">Projects</a></li>
+                <li><a href="#experience" class="hover:text-brand transition-colors">Experience</a></li>
+                <li><a href="#education"  class="hover:text-brand transition-colors">Education</a></li>
+                <li><a href="#social"     class="hover:text-brand transition-colors">Contact</a></li>
+            </ul>
+
+            <!-- 햄버거 버튼 (모바일) -->
+            <button id="hamburger-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="메뉴 열기">
+                <span id="hamburger-icon" class="flex flex-col gap-1.5">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </span>
+            </button>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#161616]/95 backdrop-blur border-t border-[#2a2a2a]">
+            <ul class="flex flex-col py-4 px-6 gap-4 text-sm font-medium text-zinc-400">
+                <li><a href="#about"      class="block hover:text-brand transition-colors">About</a></li>
+                <li><a href="#skills"     class="block hover:text-brand transition-colors">Skills</a></li>
+                <li><a href="#projects"   class="block hover:text-brand transition-colors">Projects</a></li>
+                <li><a href="#experience" class="block hover:text-brand transition-colors">Experience</a></li>
+                <li><a href="#education"  class="block hover:text-brand transition-colors">Education</a></li>
+                <li><a href="#social"     class="block hover:text-brand transition-colors">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========================
+         Hero 섹션
+         ======================== -->
+    <section id="hero" class="min-h-screen flex items-center justify-center text-center px-6 bg-[#0d0d0d] relative overflow-hidden">
+        <!-- dot-grid 배경 텍스처 -->
+        <div class="dot-grid-bg absolute inset-0 pointer-events-none"></div>
+
+        <!-- 네온 글로우 블롭 -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-brand/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <!-- 플로팅 기술 배지 (데스크탑 전용) -->
+        <div class="floating-badge" style="top:18%; left:7%; animation-delay:0s">
+            <i class="fa-brands fa-react text-sky-400 text-sm"></i> React
+        </div>
+        <div class="floating-badge" style="top:22%; right:6%; animation-delay:1.5s">
+            <i class="fa-brands fa-js text-yellow-400 text-sm"></i> JavaScript
+        </div>
+        <div class="floating-badge" style="bottom:28%; left:5%; animation-delay:3s">
+            <i class="fa-brands fa-node-js text-green-400 text-sm"></i> Node.js
+        </div>
+        <div class="floating-badge" style="bottom:22%; right:10%; animation-delay:0.8s">
+            <i class="fa-brands fa-git-alt text-orange-400 text-sm"></i> Git
+        </div>
+        <div class="floating-badge" style="top:55%; left:12%; animation-delay:2.2s">
+            <span class="font-bold text-xs text-cyan-400 font-mono">TS</span>
+        </div>
+
+        <!-- 히어로 본문 -->
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <p class="text-brand font-semibold tracking-widest uppercase text-sm mb-6 fade-in-up">
+                Frontend Developer
+            </p>
+            <h1 class="font-display text-6xl md:text-8xl font-extrabold mb-6 leading-[1.05] fade-in-up" style="transition-delay:0.1s">
+                안녕하세요,<br>
+                <span class="gradient-text">홍길동</span>입니다.
+            </h1>
+            <p class="text-zinc-500 text-lg md:text-xl leading-relaxed mb-10 fade-in-up" style="transition-delay:0.2s">
+                사용자 경험을 중시하는 프론트엔드 개발자입니다.<br>
+                깔끔한 코드와 아름다운 UI로 가치를 만들어갑니다.
+            </p>
+
+            <!-- CTA 버튼 -->
+            <div class="flex flex-wrap justify-center gap-4 fade-in-up" style="transition-delay:0.3s">
+                <a href="#projects" class="neon-btn-primary">프로젝트 보기</a>
+                <a href="#social"   class="neon-btn-secondary">연락하기</a>
+            </div>
+
+            <!-- 스탯 카운터 행 -->
+            <div id="stats-row" class="stats-row fade-in-up" style="transition-delay:0.45s">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="3">0</span>
+                    <span class="stat-label">Years Exp.</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="15">0</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="500">0</span>
+                    <span class="stat-label">Commits</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="91">0</span>
+                    <span class="stat-label">Lighthouse</span>
+                </div>
+            </div>
+
+            <!-- 스크롤 유도 화살표 -->
+            <div class="mt-12 fade-in-up" style="transition-delay:0.55s">
+                <a href="#about" class="text-zinc-600 hover:text-brand transition-colors animate-bounce inline-block">
+                    <i class="fa-solid fa-chevron-down text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         About 섹션
+         ======================== -->
+    <section id="about" class="py-24 bg-[#111111]">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-14 fade-in-up">
+                <h2 class="text-3xl font-bold text-white">About Me</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- 프로필 이미지 자리 -->
+                <div class="flex-shrink-0 fade-in-up">
+                    <div class="w-48 h-48 rounded-2xl bg-[#1a1a1a] flex items-center justify-center border-2 border-[#2a2a2a]">
+                        <i class="fa-solid fa-user text-6xl text-zinc-600"></i>
+                    </div>
+                </div>
+
+                <!-- 자기소개 텍스트 -->
+                <div class="fade-in-up space-y-4 text-zinc-300 leading-relaxed">
+                    <p>
+                        안녕하세요! 저는 <strong class="text-brand">사용자 중심의 인터페이스</strong>를 설계하고 구현하는 프론트엔드 개발자 홍길동입니다.
+                    </p>
+                    <p>
+                        복잡한 문제를 단순하고 직관적인 UI로 해결하는 것을 즐깁니다. HTML, CSS, JavaScript를 기반으로 React와 TailwindCSS를 활용한 빠르고 아름다운 웹 애플리케이션 개발에 집중하고 있습니다.
+                    </p>
+                    <p>
+                        새로운 기술을 배우는 것을 좋아하며, 팀과의 협업을 통해 더 나은 제품을 만들어가는 과정에서 보람을 느낍니다.
+                    </p>
+                    <!-- 간략 정보 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-location-dot text-brand w-4"></i>
+                            <span class="text-zinc-400">서울, 대한민국</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-envelope text-brand w-4"></i>
+                            <span class="text-zinc-400">hong@example.com</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-briefcase text-brand w-4"></i>
+                            <span class="text-zinc-400">경력 3년</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-language text-brand w-4"></i>
+                            <span class="text-zinc-400">한국어, 영어</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         Skills 섹션
+         ======================== -->
+    <section id="skills" class="py-24 bg-[#0d0d0d]">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-14 fade-in-up">
+                <h2 class="text-3xl font-bold text-white">Skills</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Frontend -->
+                <div class="fade-in-up bg-[#1a1a1a] rounded-2xl p-6 border border-[#2a2a2a] glass-card">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
+                            <i class="fa-solid fa-code text-brand"></i>
+                        </div>
+                        <h3 class="font-semibold text-white">Frontend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-zinc-300">HTML / CSS</span>
+                                <span class="text-zinc-600">95%</span>
+                            </div>
+                            <div class="h-2 bg-[#222222] rounded-full">
+                                <div class="skill-bar-fill" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-zinc-300">JavaScript</span>
+                                <span class="text-zinc-600">88%</span>
+                            </div>
+                            <div class="h-2 bg-[#222222] rounded-full">
+                                <div class="skill-bar-fill" data-width="88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-zinc-300">React</span>
+                                <span class="text-zinc-600">80%</span>
+                            </div>
+                            <div class="h-2 bg-[#222222] rounded-full">
+                                <div class="skill-bar-fill" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-zinc-300">TailwindCSS</span>
+                                <span class="text-zinc-600">90%</span>
+                            </div>
+                            <div class="h-2 bg-[#222222] rounded-full">
+                                <div class="skill-bar-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="fade-in-up bg-[#1a1a1a] rounded-2xl p-6 border border-[#2a2a2a] glass-card" style="transition-delay: 0.1s">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-server text-cyan-400"></i>
+                        </div>
+                        <h3 class="font-semibold text-white">Backend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-zinc-300">Node.js</span>
+                                <span class="text-zinc-600">70%</span>
+                            </div>
+                            <div class="h-2 bg-[#222222] rounded-full">
+                                <div class="skill-bar-fill" data-width="70%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-zinc-300">Express</span>
+                                <span class="text-zinc-600">65%</span>
+                            </div>
+                            <div class="h-2 bg-[#222222] rounded-full">
+                                <div class="skill-bar-fill" data-width="65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-zinc-300">REST API</span>
+                                <span class="text-zinc-600">75%</span>
+                            </div>
+                            <div class="h-2 bg-[#222222] rounded-full">
+                                <div class="skill-bar-fill" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="fade-in-up bg-[#1a1a1a] rounded-2xl p-6 border border-[#2a2a2a] glass-card" style="transition-delay: 0.2s">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-wrench text-pink-400"></i>
+                        </div>
+                        <h3 class="font-semibold text-white">Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">Git</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">GitHub</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">Figma</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">VS Code</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">npm</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">Vercel</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">Notion</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-[#222222] text-zinc-300 border border-[#2a2a2a]">Slack</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         Projects 섹션
+         ======================== -->
+    <section id="projects" class="py-24 bg-[#111111]">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-14 fade-in-up">
+                <h2 class="text-3xl font-bold text-white">Projects</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <!-- 프로젝트 1 -->
+                <article class="fade-in-up bg-[#161616] rounded-2xl overflow-hidden border border-[#2a2a2a] hover:border-brand transition-all duration-300 hover:-translate-y-1 glass-card group">
+                    <div class="h-40 bg-gradient-to-br from-brand/20 to-cyan-600/20 flex items-center justify-center">
+                        <i class="fa-solid fa-globe text-4xl text-brand group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-white mb-2">포트폴리오 웹사이트</h3>
+                        <p class="text-zinc-500 text-sm leading-relaxed mb-4">
+                            HTML, TailwindCSS, Vanilla JS를 활용하여 제작한 반응형 개인 포트폴리오 사이트입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs px-2 py-0.5 rounded bg-brand/10 text-brand">HTML</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-brand/10 text-brand">TailwindCSS</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-brand/10 text-brand">JavaScript</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-sm text-brand hover:text-brand-light transition-colors flex items-center gap-1">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                            <a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> 데모
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 2 -->
+                <article class="fade-in-up bg-[#161616] rounded-2xl overflow-hidden border border-[#2a2a2a] hover:border-brand transition-all duration-300 hover:-translate-y-1 glass-card group" style="transition-delay: 0.1s">
+                    <div class="h-40 bg-gradient-to-br from-sky-600/20 to-blue-600/20 flex items-center justify-center">
+                        <i class="fa-solid fa-cloud-sun text-4xl text-sky-400 group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-white mb-2">날씨 앱</h3>
+                        <p class="text-zinc-500 text-sm leading-relaxed mb-4">
+                            OpenWeather API를 연동하여 현재 위치 및 도시 검색 기반의 실시간 날씨 정보를 제공합니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">JavaScript</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">REST API</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">CSS</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-sm text-brand hover:text-brand-light transition-colors flex items-center gap-1">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                            <a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> 데모
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 3 -->
+                <article class="fade-in-up bg-[#161616] rounded-2xl overflow-hidden border border-[#2a2a2a] hover:border-brand transition-all duration-300 hover:-translate-y-1 glass-card group" style="transition-delay: 0.2s">
+                    <div class="h-40 bg-gradient-to-br from-emerald-600/20 to-teal-600/20 flex items-center justify-center">
+                        <i class="fa-solid fa-list-check text-4xl text-emerald-400 group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-white mb-2">Todo 앱</h3>
+                        <p class="text-zinc-500 text-sm leading-relaxed mb-4">
+                            localStorage를 활용한 데이터 영속성 및 드래그 앤 드롭 정렬 기능을 갖춘 할 일 관리 앱입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">JavaScript</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">localStorage</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">CSS</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-sm text-brand hover:text-brand-light transition-colors flex items-center gap-1">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                            <a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> 데모
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         Experience 섹션
+         ======================== -->
+    <section id="experience" class="py-24 bg-[#0d0d0d]">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-14 fade-in-up">
+                <h2 class="text-3xl font-bold text-white">Experience</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="space-y-10">
+
+                <!-- 경력 1 -->
+                <div class="timeline-item fade-in-up">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-1">
+                        <h3 class="font-bold text-white text-lg">프론트엔드 개발자</h3>
+                        <span class="text-xs text-brand bg-brand/10 px-3 py-1 rounded-full w-fit">2022.03 — 현재</span>
+                    </div>
+                    <p class="text-zinc-500 font-medium mb-3">(주) 테크스타트 · 서울</p>
+                    <ul class="text-zinc-500 text-sm space-y-1.5 list-none">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-brand mt-0.5 text-xs flex-shrink-0"></i>React 기반 사내 관리자 대시보드 개발 및 유지보수</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-brand mt-0.5 text-xs flex-shrink-0"></i>TailwindCSS 도입으로 CSS 코드량 40% 감소</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-brand mt-0.5 text-xs flex-shrink-0"></i>Lighthouse 성능 점수 62 → 91점으로 개선</li>
+                    </ul>
+                </div>
+
+                <!-- 경력 2 -->
+                <div class="timeline-item fade-in-up" style="transition-delay: 0.1s">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-1">
+                        <h3 class="font-bold text-white text-lg">웹 퍼블리셔 (인턴)</h3>
+                        <span class="text-xs text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded-full w-fit">2021.06 — 2022.02</span>
+                    </div>
+                    <p class="text-zinc-500 font-medium mb-3">(주) 디자인웹 · 서울</p>
+                    <ul class="text-zinc-500 text-sm space-y-1.5 list-none">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-xs flex-shrink-0"></i>반응형 랜딩 페이지 10건 이상 제작</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-xs flex-shrink-0"></i>크로스 브라우저 호환성 QA 및 수정 작업</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-xs flex-shrink-0"></i>JavaScript로 인터랙티브 배너 개발</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         Education 섹션
+         ======================== -->
+    <section id="education" class="py-24 bg-[#111111]">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-14 fade-in-up">
+                <h2 class="text-3xl font-bold text-white">Education</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="space-y-8">
+
+                <!-- 학력 -->
+                <div class="fade-in-up bg-[#1a1a1a] rounded-2xl p-6 border border-[#2a2a2a] glass-card flex flex-col sm:flex-row gap-6">
+                    <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center">
+                        <i class="fa-solid fa-graduation-cap text-brand text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h3 class="font-bold text-white">컴퓨터공학과 학사</h3>
+                            <span class="text-xs text-zinc-500">2017.03 — 2021.02</span>
+                        </div>
+                        <p class="text-zinc-500 mb-3">한국대학교 · 서울</p>
+                        <ul class="text-zinc-500 text-sm space-y-1">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand text-xs"></i>웹 프로그래밍 학회 활동 (2년)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand text-xs"></i>졸업 프로젝트: React 기반 실시간 채팅 앱</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 자격증 -->
+                <div class="fade-in-up bg-[#1a1a1a] rounded-2xl p-6 border border-[#2a2a2a] glass-card flex flex-col sm:flex-row gap-6" style="transition-delay: 0.1s">
+                    <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+                        <i class="fa-solid fa-certificate text-cyan-400 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white mb-3">자격증 및 수료</h3>
+                        <ul class="text-zinc-500 text-sm space-y-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i>정보처리기사 (2021.05)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i>AWS Certified Cloud Practitioner (2023.01)</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         SNS / Contact 섹션
+         ======================== -->
+    <section id="social" class="py-24 bg-[#0d0d0d]">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="mb-14 fade-in-up">
+                <h2 class="text-3xl font-bold text-white">Contact</h2>
+                <div class="section-divider"></div>
+                <p class="text-zinc-500 mt-6">다양한 채널에서 저를 만나보세요</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 fade-in-up">
+
+                <!-- GitHub -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] hover:border-[#3a3a3a] transition-all duration-200 glass-card group">
+                    <i class="fa-brands fa-github text-2xl text-white group-hover:text-brand transition-colors"></i>
+                    <span class="font-medium text-zinc-300 group-hover:text-white">GitHub</span>
+                </a>
+
+                <!-- YouTube -->
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] hover:border-red-500/50 transition-all duration-200 glass-card group">
+                    <i class="fa-brands fa-youtube text-2xl text-red-500 transition-colors"></i>
+                    <span class="font-medium text-zinc-300 group-hover:text-white">YouTube</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] hover:border-pink-500/50 transition-all duration-200 glass-card group">
+                    <i class="fa-brands fa-instagram text-2xl text-pink-500 transition-colors"></i>
+                    <span class="font-medium text-zinc-300 group-hover:text-white">Instagram</span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] hover:border-blue-500/50 transition-all duration-200 glass-card group">
+                    <i class="fa-brands fa-linkedin text-2xl text-blue-400 transition-colors"></i>
+                    <span class="font-medium text-zinc-300 group-hover:text-white">LinkedIn</span>
+                </a>
+
+                <!-- X (Twitter) -->
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] hover:border-[#3a3a3a] transition-all duration-200 glass-card group">
+                    <i class="fa-brands fa-x-twitter text-2xl text-white transition-colors"></i>
+                    <span class="font-medium text-zinc-300 group-hover:text-white">X (Twitter)</span>
+                </a>
+
+                <!-- Velog -->
+                <a href="https://velog.io" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] hover:border-teal-500/50 transition-all duration-200 glass-card group">
+                    <i class="fa-solid fa-pen-nib text-2xl text-teal-400 transition-colors"></i>
+                    <span class="font-medium text-zinc-300 group-hover:text-white">Velog</span>
+                </a>
+
+                <!-- 이메일 -->
+                <a href="mailto:hong@example.com" class="neon-btn-primary gap-3">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                    <span>이메일 보내기</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         Footer
+         ======================== -->
+    <footer class="py-8 bg-[#080808] border-t border-[#1a1a1a]">
+        <div class="max-w-4xl mx-auto px-6 text-center text-zinc-700 text-sm">
+            <p>© <span id="current-year"></span> 홍길동. All rights reserved.</p>
+            <p class="mt-1">Built with HTML · TailwindCSS · Vanilla JS</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+
+</body>
+</html>
