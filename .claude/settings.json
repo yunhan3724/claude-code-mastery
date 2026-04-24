@@ -1,0 +1,14 @@
+{
+    "permissions": {
+      "allow": [
+        "Bash(npm:*)",
+        "Bash(git:*)",
+        "Bash(claude:*)",
+        "Bash(brew upgrade:*)",
+        "Bash"
+      ]
+    },
+    "plansDirectory": ".claude/plans",
+    "outputStyle": "Beginner Friendly"
+  }
+  
